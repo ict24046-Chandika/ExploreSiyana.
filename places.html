@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Siyana Tourism | Places to Visit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <h2>ExploreSiyana</h2>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="places.html" class="active">Places to Visit</a></li>
+          <li><a href="accommodations.html">Accommodations</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="page-title">
+      <h1>The Ultimate Travel Checklist</h1>
+      <p>From beautiful sandy beaches to breathtaking mountain views</p>
+    </section>
+
+    <section class="places-container">
+      <div class="place-card">
+        <img src="place/negombo.png" alt="Beach & Coastal" />
+        <div class="place-info">
+          <h2>Beach & Coastal Side</h2>
+          <p>
+            Negombo is famous for its long sandy beaches and vibrant fishing
+            industry.
+          </p>
+          <ol class="toggle-list">
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'b1',
+                    'Browns Beach',
+                    'Browns Beach is a popular and vibrant coastal destination located in the lively town of Negombo, Sri Lanka. It is famous for its wide golden shores, majestic sunsets, and energetic atmosphere that attracts both locals and tourists alike. Visitors can enjoy exciting water sports, take relaxing strolls along the coast, or taste fresh seafood from the nearby restaurants and pubs. Ultimately, it is the perfect place to experience a wonderful mix of lively beach culture and peaceful ocean views.',
+                    'place/browns.jpg',
+                    'https://maps.app.goo.gl/ZNF623Fyxt94zZY58',
+                    'b1',
+                  )
+                "
+              >
+                Browns Beach
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'b2',
+                    'Morawala Beach',
+                    'Morawala Beach is a beautiful and unique coastal hidden gem located in Pitipana, Negombo. It is highly famous for its natural reef formation that acts as a barrier, creating calm, shallow rock pools where visitors can safely wade in the water. People love to visit this scenic spot to witness breathtaking sunsets, relax on the sandy shores, and take stunning photographs on the rocky outcrops. It is the perfect destination for anyone looking for a peaceful and less crowded beach experience away from the main tourist strips.',
+                    'place/morawala.jpg',
+                    'https://maps.app.goo.gl/xh5f9uGk6hzRSXu8A',
+                    'b2',
+                  )
+                "
+              >
+                Morawala Beach
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'b3',
+                    'Uswetakeiyawa Beach',
+                    'Uswetakeiyawa Beach is a serene and unspoiled coastal hidden gem located just a short drive north of Colombo along Sri Lanka’s western coast. It is highly famous for its tranquil, less-crowded atmosphere, featuring a beautiful stretch of golden sand and swaying coconut palms that offer a peaceful escape from the busy city. Visitors can enjoy relaxing on the quiet shores, taking in breathtaking sunset views, or exploring the rich marine life and natural pools near the reef. This beach is the perfect destination for anyone looking to unwind in a calm tropical setting while staying conveniently close to the commercial capital and the airport.',
+                    'place/uswatakeiyawa.jpg',
+                    'https://maps.app.goo.gl/xjJq8o1tTWnBuuDr8',
+                    'b3',
+                  )
+                "
+              >
+                Uswetakeiyawa Beach
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'b4',
+                    'Preethipura Beach',
+                    'Preethipura Beach is a wide and scenic coastal stretch located in Handala, Wattala, making it a highly accessible getaway close to Colombo. It is well-known for its soft golden sands and calm, relatively safe waters that offer a less commercialized atmosphere compared to busier tourist spots. Visitors can often be seen taking long evening walks, enjoying family picnics, or capturing the beautiful sunset over the Indian Ocean horizon. It is a fantastic destination for locals and travelers looking for a quick, peaceful escape to relax and enjoy the sea breeze without traveling far from the city.',
+                    'place/preethipura.jpg',
+                    'https://maps.app.goo.gl/NX7dAsgUin81UeZ3A',
+                    'b4',
+                  )
+                "
+              >
+                Preethipura Beach
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'b5',
+                    'Dungalpitiya Beach',
+                    'Dungalpitiya Beach is a hidden coastal gem tucked away in a traditional fishing village just south of the main town of Negombo. It is highly celebrated for its expansive, velvety-soft golden sand and an untouched, peaceful atmosphere that remains free from heavy commercial tourism. Visitors can catch a rare glimpse of authentic local life by watching fishermen operate traditional boats, or simply unwind while taking in stunning, uncrowded sunset views over the horizon.',
+                    'place/dungalapitiya.jpg',
+                    'https://maps.app.goo.gl/sCkZVS1ZAqTMGStj9',
+                    'b5',
+                  )
+                "
+              >
+                Dungalpitiya Beach
+              </button>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <img src="place/dunumala2.jpg" alt="Hills & Waterfalls" />
+        <div class="place-info">
+          <h2>Hills & Waterfalls</h2>
+          <p>
+            For nature lovers and hikers, Algama offers a serene escape with
+            misty mountain terrains.
+          </p>
+          <ol class="toggle-list">
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'h1',
+                    'Bopagama Ella',
+                    'Bopagama Waterfall is a charming and secluded natural wonder located near the quiet village of Miwitigammana in the Gampaha District. Also known as Alagiyawanna Ella, this modest four-meter-high cascade is beautifully tucked away inside a lush canopy of greenery and secondary rainforests. Visitors flock to this hidden gem to enjoy refreshing freshwater baths in its shallow natural rocky basins and to set up peaceful family picnics along the shady banks.',
+                    'place/bopagama3.png',
+                    'https://maps.app.goo.gl/Hcnzb72qHY3ZLFCm6',
+                    'h1',
+                  )
+                "
+              >
+                Bopagama Ella
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'h2',
+                    'Dehiella Waterfall',
+                    'Dehiella Waterfall is an enchanting and lesser-known natural wonder hidden within the lush, verdant landscapes of the Gampaha District. This breathtaking cascade plunges gracefully down rocky cliffs, surrounded by a vibrant canopy of tropical foliage that creates a deeply serene and tranquil atmosphere. Visitors are drawn to this secluded spot to enjoy the soothing sounds of rushing water, take refreshing walks along nearby nature trails, and capture stunning photographs of the untouched scenery.',
+                    'place/dehiella.jpg',
+                    'https://maps.app.goo.gl/tCSMnTMH43eMPmoZ9',
+                    'h2',
+                  )
+                "
+              >
+                Dehiella Waterfall
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'h3',
+                    'Dunumala Ella',
+                    'Dunumala Waterfall is a stunning and captivating natural cascade hidden in the lush greenery near Kirindiwela in the Gampaha District. This picturesque waterfall flows beautifully over massive rocky ledges, surrounded by a peaceful forest canopy that keeps the entire area cool and refreshing. Visitors love to trek down to the falls to enjoy a relaxing freshwater bath in the natural pools below or to simply sit back and listen to the soothing sound of rushing water. It is a fantastic hidden gem for nature enthusiasts and photography lovers looking for a quick, tranquil getaway from the busy city life.',
+                    'place/dunumala.jpg',
+                    'https://maps.app.goo.gl/CSKJhaBX478PSJjSA',
+                    'h3',
+                  )
+                "
+              >
+                Dunumala Ella
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'h4',
+                    'Udakanugala Ella',
+                    'Udakanugala Ella (also known as Kanugala Waterfall) is a stunning and lesser-known natural cascade located near Amithirigala, close to the border of the Western and Sabaragamuwa Provinces. This hidden gem flows beautifully amidst a dense canopy of lush green forests and untouched vegetation, keeping the entire area cool, refreshing, and incredibly scenic. Visitors flock to this peaceful oasis to escape the citys hustle and bustle, enjoy relaxing freshwater baths in its crystal-clear natural pools, and explore the surrounding hiking trails.',
+                    'place/udakanugala.jpg',
+                    'https://maps.app.goo.gl/WQ7HzthQUezYzoZb9',
+                    'h4',
+                  )
+                "
+              >
+                Udakanugala Ella
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'h5',
+                    'Goraka Ella',
+                    'Goraka Ella is a scenic and relatively hidden waterfall located near Amithirigala, tucked away along the Talduwa–Meewitigammana route near the borders of the Gampaha and Kegalle districts. Standing at a striking height of about 60 meters, it cascades gracefully over a series of multi-tiered rocky ledges into a serene basin below. Visitors frequently trek through local village footpaths and lush paddy fields to reach this peaceful oasis, which features refreshing, swimmable natural pools during the dry season.',
+                    'place/gorakaella.jpg',
+                    'https://maps.app.goo.gl/RckiBHoVyt7UTrkLA',
+                    'h5',
+                  )
+                "
+              >
+                Goraka Ella
+              </button>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <img src="place/wetwater.jpg" alt="Scenic Spots" />
+        <div class="place-info">
+          <h2>Scenic Day-Out & Picnic Spots</h2>
+          <p>
+            Gampaha is home to beautiful green spaces perfect for family
+            day-outs.
+          </p>
+          <ol class="toggle-list">
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    's1',
+                    'Henarathgoda Botanical Garden',
+                    'Henarathgoda Botanical Garden is a historically significant and scenic sanctuary located just a short distance from the bustling town center of Gampaha. Established by the British in 1876, it holds immense global fame as the birthplace of South Asias rubber industry, where the regions very first experimental rubber trees were successfully planted. Today, visitors can explore its vast 43 acres of beautiful landscapes, which feature an impressive orchid house, a Japanese garden, tranquil walking paths, and quiet boat rides along the bordering Attanagalu Oya. It is a highly popular and refreshing destination for families, nature lovers, and birdwatchers looking to enjoy a peaceful day surrounded by rich tropical biodiversity close to Colombo.',
+                    'place/henarathgoda.jpg',
+                    'https://maps.app.goo.gl/UnxJ9novDKiZp4ia7',
+                    's1',
+                  )
+                "
+              >
+                Henarathgoda Botanical Garden
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    's2',
+                    'Horagolla National Park',
+                    'Horagolla National Park is a lush and peaceful low-country evergreen forest patch located near Nittambuwa in the Gampaha District. Notable for being one of the smallest national parks in Sri Lanka, it was originally declared a sanctuary in 1973 before being elevated to national park status to protect its rich, unique biodiversity. Visitors can stroll along its quiet, shaded walking tracks to observe an array of fascinating wildlife, including fishing cats, flying squirrels, giant squirrels, and a vibrant variety of endemic birds.',
+                    'place/horagolla.jpg',
+                    'https://maps.app.goo.gl/TERHqhLgfqDBQhas8',
+                    's2',
+                  )
+                "
+              >
+                Horagolla National Park
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    's3',
+                    'Guruge Nature Park',
+                    'Guruge Nature Park is a unique theme and nature park located in Ja-Ela, making it a highly popular family entertainment destination just a short drive from Colombo. It stands out as Sri Lankas very first theme park, beautifully blending history, nature, and recreation by featuring a reconstructed traditional ancient village, an archaeological museum, and a gemstone museum. Visitors of all ages can enjoy a variety of activities, including viewing a diverse collection of animals and birds, exploring a water park, and taking fun boat rides along the lake.',
+                    'place/guruge.jpg',
+                    'https://maps.app.goo.gl/ejTTYMEe6ChX7dUPA',
+                    's3',
+                  )
+                "
+              >
+                Guruge Nature Park
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    's4',
+                    'Wetwater Resort',
+                    'Wetwater Resort is a scenic and peaceful lakefront getaway located in Ambanwita, Gampaha, conveniently situated between Colombo city and the international airport. It is highly popular for its tranquil atmosphere, featuring lush tropical gardens and a beautiful outdoor swimming pool that overlooks a serene natural lake. Guests can enjoy a variety of relaxing activities, including taking pleasant boat rides, cycling around the green property, and tasting delicious local and international cuisines at the resorts restaurant. It serves as the perfect destination for families, couples, and transit travelers looking to unwind in a quiet nature-filled retreat away from the citys hustle and bustle.',
+                    'place/Wet_Water_.jpg',
+                    'https://maps.app.goo.gl/E8wHd3qLtbpWJCQo8',
+                    's4',
+                  )
+                "
+              >
+                Wetwater Resort
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    's5',
+                    'Wasala Nature Resort',
+                    'Wasala Nature Resort is a charming and eco-friendly getaway located along Mandawala Road in Radawana, within the Gampaha District. It is well-known for its beautiful combination of modern comfort and untouched natural beauty, featuring cozy cabanas, lush green gardens, and a peaceful view of surrounding paddy fields. Visitors can enjoy a variety of relaxing activities, including swimming in the outdoor pools, birdwatching, or taking part in fun outdoor day outings and team-building games.',
+                    'place/wasala.jpg',
+                    'https://maps.app.goo.gl/1nUdVttFfFNAhXEN6',
+                    's5',
+                  )
+                "
+              >
+                Wasala Nature Resort
+              </button>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <img src="place/historical.jpg" alt="Historical Sites" />
+        <div class="place-info">
+          <h2>Historical & Heritage Sites</h2>
+          <p>Gampaha holds a proud history with ancient rock temples.</p>
+          <ol class="toggle-list">
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'p1',
+                    'Maligatenna Raja Maha Viharaya',
+                    'Maligatenna Raja Maha Viharaya is a deeply historic and breathtaking ancient Buddhist cave temple situated atop the highest hill in the Gampaha District, near the village of Malwatuhiripitiya. Dating back to the Anuradhapura Kingdom, this sacred archaeological site is widely famous for serving as a secure royal refuge for King Valagamba during foreign invasions and, according to local folklore, as a temporary hiding place for the sacred Tooth Relic of Lord Buddha. Visitors can explore various historic rock caves featuring ancient drip ledges and an 18-foot reclining Buddha statue before climbing an adventurous flight of stone steps through narrow rock chasms. Reaching the windy summit rewards travelers with a pristine white stupa, a mythical water lily pond that never dries up, and a magnificent 360-degree panoramic view of the lush Western Province countryside.',
+                    'place/Maligatenna.jpg',
+                    'https://maps.app.goo.gl/ziQwNvenEFd4Rj5U6',
+                    'p1',
+                  )
+                "
+              >
+                Maligatenna Raja Maha Viharaya
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'p2',
+                    'Pilikuttuwa Raja Maha Viharaya',
+                    'Pilikuttuwa Raja Maha Viharaya is a remarkably serene and historically rich ancient cave temple complex hidden within the lush wilderness of Mahara in the Gampaha District. Believed to date back to the pre-Christian era, this sprawling archaeological site is famous for its collection of 99 natural rock caves with drip-ledges that served as a sanctuary for meditating Buddhist monks and a royal hiding place for King Valagamba. Visitors can trek through the scenic forest pathways to discover vibrant shrine rooms filled with centuries-old Kandyan-era frescoes, a historic wooden bridge, and a unique prehistoric rock archway known as the  Pilikuttuwa Natural Arch.It serves as a fascinating and deeply peaceful destination for history enthusiasts and nature lovers looking to explore ancient Sri Lankan heritage away from the usual tourist crowds.',
+                    'place/Pilikutthuwa.jpg',
+                    'https://maps.app.goo.gl/HpND8H1r6yzPG5kX7',
+                    'p2',
+                  )
+                "
+              >
+                Pilikuttuwa Raja Maha Viharaya
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'p3',
+                    'Varana Raja Maha Viharaya',
+                    'Varana Raja Maha Viharaya is a deeply historic and tranquil ancient cave temple complex located near Yakkala in the Gampaha District. Belonging to the pre-Christian era, this sacred archaeological site spans three distinct hillside tiers and is famous for its natural rock caves with drip-ledges that once served as a sanctuary for meditating monks and King Valagamba. Visitors can explore beautifully preserved shrine rooms adorned with vibrant Kandyan-era paintings and majestic Buddha statues, all tucked away inside massive rock formations surrounded by lush forest foliage. It serves as an incredibly peaceful and fascinating destination for travelers looking to experience authentic Buddhist heritage and ancient Sri Lankan architecture just a short drive from Colombo.',
+                    'place/varana.jpg',
+                    'https://maps.app.goo.gl/45edeMixjyue52Yh7',
+                    'p3',
+                  )
+                "
+              >
+                Varana Raja Maha Viharaya
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'p4',
+                    'Asgiriya Raja Maha Viharaya',
+                    'Asgiriya Raja Maha Viharaya is an ancient and culturally significant cave temple situated atop a scenic hillock along the Gampaha–Minuwangoda road. Dating back to the 1st century BCE, this officially recognized archaeological site is steeped in local folklore, famously believed to have served as a secure refuge for King Valagamba during foreign invasions. Visitors can ascend a long flight of rock-cut stairs to explore a historic drip-ledged cave shrine featuring beautifully preserved Kandyan-era murals, ancient Brahmi rock inscriptions, and a mythical sealed secret tunnel. The windy, elevated summit rewards pilgrims and history lovers with a peaceful atmosphere, a sacred Buddha footprint stone, and sweeping panoramic views of the surrounding countryside.',
+                    'place/asgiriya.jpg',
+                    'https://maps.app.goo.gl/qTaPeYSpK9Nx2xEH7',
+                    'p4',
+                  )
+                "
+              >
+                Asgiriya Raja Maha Viharaya
+              </button>
+            </li>
+            <li>
+              <button
+                class="toggle-btn"
+                onclick="
+                  openPage(
+                    'p5',
+                    'Attanagalla Raja Maha Viharaya',
+                    'Attanagalla Raja Maha Viharaya is one of the most sacred and historically significant ancient Buddhist temples in Sri Lanka, located in the serene village of Attanagalla in the Gampaha District. It is famously celebrated as the site of the supreme sacrifice of King Siri Sangabo, a deeply pious monarch who decapitated himself in the 3rd century CE to prevent bloodshed and fulfill the wishes of a poor peasant. Visitors can explore a beautiful, unique two-storied circular relic house known as a Vatadage, which was built over the exact spot of the kings cremation and is surrounded by centuries-old ponds filled with blooming water lilies. It serves as a deeply peaceful pilgrimage site and a fascinating archaeological destination, drawing thousands of devotees and history enthusiasts who come to pay homage to the legendary kings legacy of ultimate compassion.',
+                    'place/aththanagalla.jpg',
+                    'https://maps.app.goo.gl/V5jvLuTEq9m5Gs1aA',
+                    'p5',
+                  )
+                "
+              >
+                Attanagalla Raja Maha Viharaya
+              </button>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div id="pageModal" class="modal-overlay">
+      <div class="modal-box">
+        <span class="close-modal" onclick="closePage()">×</span>
+        <img id="modalImg" src="" alt="Place Image" class="modal-image" />
+        <div class="modal-body">
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+          <div class="modal-actions">
+            <a id="modalMap" href="" target="_blank" class="modal-btn"
+              >View On Google Maps</a
+            >
+            <a
+              id="modalAccomodation"
+              href="accommodations.html"
+              class="modal-btn hotel-btn"
+              >Accommodations Near</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>©2026 ExploreSiyana. All Rights Reserved | Individual Assignment</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Siyana Tourism | Accommodations</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <h2>ExploreSiyana</h2>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="places.html">Places to Visit</a></li>
+          <li>
+            <a href="accommodations.html" class="active">Accommodations</a>
+          </li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="page-title">
+      <h1>Find Your Perfect Stay</h1>
+      <p id="page-subtitle">
+        Explore 3 handpicked hotels closest to your selected destination
+      </p>
+    </section>
+
+    <div
+      class="filter-navigation-bar"
+      style="
+        text-align: center;
+        margin: 20px auto;
+        max-width: 600px;
+        padding: 0 20px;
+      "
+    >
+      <label
+        for="place-selector"
+        style="
+          font-weight: bold;
+          color: #2c3e50;
+          display: block;
+          margin-bottom: 10px;
+        "
+        >Select Another Destination:</label
+      >
+      <select
+        id="place-selector"
+        onchange="changePlaceFilter(this.value)"
+        style="
+          width: 100%;
+          padding: 12px;
+          border-radius: 8px;
+          border: 2px solid #2c3e50;
+          font-size: 15px;
+          font-weight: 600;
+          color: #2c3e50;
+        "
+      >
+        <option value="">-- Choose a Specific Place --</option>
+        <optgroup label="Beach & Coastal">
+          <option value="b1">Browns Beach</option>
+          <option value="b2">Morawala Beach</option>
+          <option value="b3">Uswetakeiyawa Beach</option>
+          <option value="b4">Preethipura Beach</option>
+          <option value="b5">Dungalpitiya Beach</option>
+        </optgroup>
+        <optgroup label="Hills & Waterfalls">
+          <option value="h1">Bopagama Ella</option>
+          <option value="h2">Dehiella Waterfall</option>
+          <option value="h3">Dunumala Ella</option>
+          <option value="h4">Udakanugala Ella</option>
+          <option value="h5">Goraka Ella</option>
+        </optgroup>
+        <optgroup label="Scenic Day-Out & Picnics">
+          <option value="s1">Henarathgoda Botanical Garden</option>
+          <option value="s2">Horagolla National Park</option>
+          <option value="s3">Guruge Nature Park</option>
+          <option value="s4">Wetwater Resort</option>
+          <option value="s5">Wasala Nature Resort</option>
+        </optgroup>
+        <optgroup label="Historical & Heritage">
+          <option value="p1">Maligatenna Raja Maha Viharaya</option>
+          <option value="p2">Pilikuttuwa Raja Maha Viharaya</option>
+          <option value="p3">Varana Raja Maha Viharaya</option>
+          <option value="p4">Asgiriya Raja Maha Viharaya</option>
+          <option value="p5">Attanagalla Raja Maha Viharaya</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <section class="hotels-wrapper" id="hotels-display-container"></section>
+
+    <footer>
+      <p>©2026 ExploreSiyana. All Rights Reserved | Individual Assignment</p>
+    </footer>
+    <script src="script.js"></script>
+
+    <script>
+      // 20 Places x 3 Unique Hotels = 60 Hotels Database Object
+      const hotelDatabase = {
+        // Beach & Coastal Side (b1 - b5)
+        b1: [
+          {
+            name: "Sentido Heritance Negombo",
+            loc: "Lewis Place, Negombo",
+            rating: "★★★★★",
+            tag: "Premium Beachfront",
+            img: "Accommodations/acc23.jpg",
+            text: "Luxury resort featuring stunning beach vistas, a world-class pool, and exceptional beachfront dining.",
+            am: ["Free Wi-Fi", "Pool", "Spa"],
+          },
+          {
+            name: "Browns Beach Hotel",
+            loc: "Negombo Beach Road",
+            rating: "★★★★",
+            tag: "Beachfront",
+            img: "Accommodations/acc24.jpg",
+            text: "Stepping right onto the golden sands, this hotel offers direct access to water sports and fresh seafood.",
+            am: ["Sea View", "Pool", "Bar"],
+          },
+          {
+            name: "Paradise Beach Hotel",
+            loc: "Lewis Place, Negombo",
+            rating: "★★★",
+            tag: "Budget Beach Stay",
+            img: "Accommodations/acc25.jpg",
+            text: "Cozy rooms with modern amenities, ideal for budget travelers looking to experience the vibrant beachfront.",
+            am: ["Free Wi-Fi", "AC Rooms", "Restaurant"],
+          },
+        ],
+        b2: [
+          {
+            name: "The Reef Edge Resort",
+            loc: "Morawala, Negombo",
+            rating: "★★★★",
+            tag: "Ocean Reef Front",
+            img: "Accommodations/acc12.jpg",
+            text: "Wake up right next to the protective natural reefs of Morawala. Excellent for peaceful family retreats.",
+            am: ["Reef View", "Pool", "Free Parking"],
+          },
+          {
+            name: "Morawala Beach Inn",
+            loc: "Pitipana Road, Negombo",
+            rating: "★★★",
+            tag: "Cozy Beach Inn",
+            img: "Accommodations/acc13.jpg",
+            text: "A home-away-from-home property offering fresh traditional coastal seafood dishes right near the safe reef pools.",
+            am: ["Breakfast", "AC Rooms", "Garden"],
+          },
+          {
+            name: "Ocean Breeze Suites",
+            loc: "Negombo Coastline",
+            rating: "★★★★★",
+            tag: "Luxury Apartments",
+            img: "Accommodations/acc7.jpg",
+            text: "High-end luxury apartment stay offering a premium infinity pool overlooking the Morawala sunset.",
+            am: ["Infinity Pool", "Gym", "Wi-Fi"],
+          },
+        ],
+        b3: [
+          {
+            name: "Uswetakeiyawa Beach Resort",
+            loc: "Uswetakeiyawa",
+            rating: "★★★★",
+            tag: "Rock Pool Front",
+            img: "Accommodations/acc14.jpg",
+            text: "Perfect stay close to the shallow rock pools, offering safe bathing for kids and great seafood buffers.",
+            am: ["Rock Pool View", "Pool", "Buffet"],
+          },
+          {
+            name: "The Sea Shell Villa",
+            loc: "Beach Road, Uswetakeiyawa",
+            rating: "★★★",
+            tag: "Private Villa",
+            img: "Accommodations/acc26.jpg",
+            text: "A tranquil private villa perfect for quiet weekend getaways away from busy city crowds.",
+            am: ["Private Garden", "AC", "Kitchen"],
+          },
+          {
+            name: "Dikowita Coast Hotel",
+            loc: "Dikowita Area",
+            rating: "★★★",
+            tag: "Coastal Stay",
+            img: "Accommodations/acc27.jpg",
+            text: "Located close to the fisheries harbor, offering fresh daily catches prepared by expert local chefs.",
+            am: ["Sea View", "Restaurant", "Parking"],
+          },
+        ],
+        b4: [
+          {
+            name: "Pegasus Reef Hotel",
+            loc: "Preethipura, Wattala",
+            rating: "★★★★",
+            tag: "Quiet Escape",
+            img: "Accommodations/acc10.jpg",
+            text: "A premier 4-star beach resort located just minutes from the beach, featuring an outdoor pool, manicured lawns, and great dining options.",
+            am: ["Wi-Fi", "Beach Front", "AC"],
+          },
+          {
+            name: "Palm Village Hotel",
+            loc: "Wattala Coast",
+            rating: "★★★★",
+            tag: "Boutique Villa",
+            img: "Accommodations/acc16.jpg",
+            text: "A comfortable, budget-friendly beachside property offering relaxing garden spaces and easy access to the shore.",
+            am: ["Pool", "Breakfast", "Garden"],
+          },
+          {
+            name: "Hamilton Beach Villa",
+            loc: "Beach Road, Wattala",
+            rating: "★★",
+            tag: "Economy Stay",
+            img: "Accommodations/acc28.jpg",
+            text: "Clean and affordable lodging right next to the quiet shoreline, loved by backpackers and families.",
+            am: ["Free Parking", "Fan Rooms", "Cafeteria"],
+          },
+        ],
+        b5: [
+          {
+            name: "Villa Hundira",
+            loc: "Dungalpitiya, Negombo",
+            rating: "★★★★",
+            tag: "Eco Lodge",
+            img: "Accommodations/acc29.jpg",
+            text: "Immerse yourself where the sandy stretch meets the calm lagoon marshes. Highly eco-friendly property.",
+            am: ["Bird Watching", "Boating", "Wi-Fi"],
+          },
+          {
+            name: "WetLand Resort",
+            loc: "Dungalpitiya",
+            rating: "★★★",
+            tag: "Palm Garden Stay",
+            img: "Accommodations/acc12.jpg",
+            text: "Surrounded by lush coconut palms, this property provides absolute privacy and pristine uncommercialized beaches.",
+            am: ["Pool", "AC Rooms", "Barbecue"],
+          },
+          {
+            name: "Hotel Magdalina Lagoon",
+            loc: "Negombo South Coast",
+            rating: "★★★★★",
+            tag: "Luxury Villa",
+            img: "Accommodations/acc14.jpg",
+            text: "A massive modern luxury villa with a private plunge pool and custom personal chef services.",
+            am: ["Private Pool", "Chef Service", "Spa"],
+          },
+        ],
+
+        // Hills & Waterfalls (h1 - h5)
+        h1: [
+          {
+            name: "Alawala Nature Resort",
+            loc: "Near Bopagama Ella",
+            rating: "★★★★",
+            tag: "Eco Resort",
+            img: "Accommodations/acc1.jpg",
+            text: "Set inside a sprawling rubber estate close to the safe stream, offering maximum natural freshness.",
+            am: ["Natural Pool", "Hiking", "Organic Food"],
+          },
+          {
+            name: "Bopagama Stream View Cabin",
+            loc: "Alawala Roads",
+            rating: "★★★",
+            tag: "Woodland Cabin",
+            img: "Accommodations/acc4.jpg",
+            text: "Charming wooden cabins overlooking a freshwater mountain stream. Wake up to the sound of flowing water.",
+            am: ["Stream View", "BBQ Area", "Fan"],
+          },
+          {
+            name: "Rubber Estate Heritage Villa",
+            loc: "Gampaha Foothills",
+            rating: "★★★★",
+            tag: "Colonial Heritage",
+            img: "Accommodations/acc30.jpg",
+            text: "Restored planter's bungalow with rich history, massive verandas, and easy access to Alawala temple.",
+            am: ["Garden", "AC Rooms", "Hot Water"],
+          },
+        ],
+        h2: [
+          {
+            name: "Dehiella Forest Pavilion",
+            loc: "Nittambuwa Rural",
+            rating: "★★★",
+            tag: "Forest Edge",
+            img: "Accommodations/acc31.jpg",
+            text: "Lush forest canopy accommodation close to the multi-level cascading waterfall zones.",
+            am: ["Waterfall Tour", "Wi-Fi", "Restaurant"],
+          },
+          {
+            name: "Cascade Eco Lodge Gampaha",
+            loc: "Off-Highway Village",
+            rating: "★★★★",
+            tag: "Eco Lodge",
+            img: "Accommodations/acc32.jpg",
+            text: "Sustainable mud chalets and structures built using natural cooling systems, giving you authentic country vibes.",
+            am: ["Organic Garden", "Cycling", "Traditional Meals"],
+          },
+          {
+            name: "Nittambuwa Countryside Villa",
+            loc: "Nittambuwa Outskirts",
+            rating: "★★★",
+            tag: "Village Retreat",
+            img: "Accommodations/acc33.jpg",
+            text: "A calm village stay surrounded by fruit orchards, featuring comfortable modern air-conditioned rooms.",
+            am: ["AC", "Breakfast", "Free Parking"],
+          },
+        ],
+        h3: [
+          {
+            name: "Dunumala Ella Nature Resort",
+            loc: "Algama Hills",
+            rating: "★★★★",
+            tag: "Mountain View",
+            img: "Accommodations/acc34.jpg",
+            text: "Perched beautifully on a hilltop overlooking the majestic 20-foot tall historical Dunumala waterfall.",
+            am: ["Mountain View", "Pool", "Hiking"],
+          },
+          {
+            name: "Algama Jungle Cabins",
+            loc: "Jungle Tracks, Algama",
+            rating: "★★★",
+            tag: "Adventure Camp",
+            img: "Accommodations/acc15.jpg",
+            text: "Perfect stay for adventure seekers and hikers looking to explore the rich forest canopies of Algama.",
+            am: ["BBQ", "Camping Area", "Tour Guide"],
+          },
+          {
+            name: "The Rock Face Retreat",
+            loc: "Algama Mountain Road",
+            rating: "★★★★★",
+            tag: "Luxury Hideaway",
+            img: "Accommodations/acc17.jpg",
+            text: "Ultra-luxury modern chalets built right into the rock face, providing spectacular panoramic misty views.",
+            am: ["Private Jacuzzi", "Infinity View", "Wi-Fi"],
+          },
+        ],
+        h4: [
+          {
+            name: "Amithirigala Forest Lodge",
+            loc: "Dense Forest, Amithirigala",
+            rating: "★★★★",
+            tag: "Deep Nature Stay",
+            img: "Accommodations/acc35.jpg",
+            text: "Hidden deep inside a bio-diverse forest cover, right next to cool natural pools and springs.",
+            am: ["Natural Bathing", "Birding", "Organic Dine"],
+          },
+          {
+            name: "Udakanugala Stream Cabins",
+            loc: "Amithirigala",
+            rating: "★★★",
+            tag: "Riverside Cabin",
+            img: "Accommodations/acc36.jpg",
+            text: "Relaxing minimalist cabins built directly alongside a crystal clear forest spring.",
+            am: ["Spring Access", "Fan", "Traditional Breakfast"],
+          },
+          {
+            name: "The Canopy Treehouse Resort",
+            loc: "Forest Reserve Margins",
+            rating: "★★★★★",
+            tag: "Luxury Treehouse",
+            img: "Accommodations/acc37.jpg",
+            text: "Stunning high-luxury treehouses offering a unique bird's-eye view of the untouched green canopy.",
+            am: ["Treehouse View", "Spa", "Wi-Fi"],
+          },
+        ],
+        h5: [
+          {
+            name: "Goraka Ella Eco Village",
+            loc: "Forested Landscape",
+            rating: "★★★",
+            tag: "Bio Diverse Stay",
+            img: "Accommodations/acc6.jpg",
+            text: "Peaceful cottages focused on sustainability, sitting in a quiet landscape alternative to crowded parks.",
+            am: ["Eco Trails", "Garden", "HomeCooked Food"],
+          },
+          {
+            name: "The Quiet Green Oasis",
+            loc: "Rural Gampaha",
+            rating: "★★★★",
+            tag: "Nature Retreat",
+            img: "Accommodations/acc30.jpg",
+            text: "Relax your mind in this calm eco-lodge featuring a lovely open-air dining area and yoga center.",
+            am: ["Yoga Deck", "AC Rooms", "Pool"],
+          },
+          {
+            name: "Misty Valley Chalets",
+            loc: "Hill Margins",
+            rating: "★★★",
+            tag: "Scenic Chalet",
+            img: "Accommodations/acc34.jpg",
+            text: "Quaint chalets that catch the early morning mist, perfect for writers, couples, and peace seekers.",
+            am: ["Misty Views", "Hot Water", "Parking"],
+          },
+        ],
+
+        // Scenic Day-Out & Picnic Spots (s1 - s5)
+        s1: [
+          {
+            name: "Henarathgoda Garden View Inn",
+            loc: "Botanical Garden Road, Gampaha",
+            rating: "★★★",
+            tag: "Garden Side",
+            img: "Accommodations/acc37.jpg",
+            text: "Located just minutes away from the historic botanical reserve and rowing lake tracks.",
+            am: ["Wi-Fi", "AC Rooms", "Easy Access"],
+          },
+          {
+            name: "The Giant Bamboo Lodge",
+            loc: "Gampaha Town Borders",
+            rating: "★★★★",
+            tag: "Lush Greenery",
+            img: "Accommodations/acc18.jpg",
+            text: "Inspired by the famous giant bamboo groves nearby, this hotel has lovely wooden interiors and gardens.",
+            am: ["Beautiful Garden", "Pool", "Cafe"],
+          },
+          {
+            name: "Siyana City Royal Hotel",
+            loc: "Gampaha Center",
+            rating: "★★★★",
+            tag: "City Premium",
+            img: "Accommodations/acc19.jpg",
+            text: "A modern commercial luxury hotel providing fast access to both the botanical gardens and the railway hub.",
+            am: ["Rooftop Bar", "Gym", "Pool"],
+          },
+        ],
+        s2: [
+          {
+            name: "Horagolla Birders Lodge",
+            loc: "National Park Edge",
+            rating: "★★★★",
+            tag: "Wildlife View",
+            img: "Accommodations/acc20.jpg",
+            text: "Situated right next to the Western Province's only national park. Perfect for elite birdwatchers.",
+            am: ["Bird Guide", "AC", "Binocular Rentals"],
+          },
+          {
+            name: "Mahogany Canopy Resort",
+            loc: "Nittambuwa-Park Road",
+            rating: "★★★",
+            tag: "Forest Canopy",
+            img: "Accommodations/acc1.jpg",
+            text: "Nestled under a breathtaking canopy of mahogany trees, offering peaceful and shaded garden walks.",
+            am: ["Forest Walk", "Restaurant", "Wi-Fi"],
+          },
+          {
+            name: "The Park Green Villa",
+            loc: "Horagolla Borders",
+            rating: "★★★",
+            tag: "Eco Villa",
+            img: "Accommodations/acc4.jpg",
+            text: "Affordable eco-villas with large windows to see wild squirrels, rare birds, and beautiful butterflies.",
+            am: ["Garden", "Breakfast", "Parking"],
+          },
+        ],
+        s3: [
+          {
+            name: "Guruge Theme Park Hotel",
+            loc: "Ja-Ela Highway Road",
+            rating: "★★★★",
+            tag: "Family & Theme Park",
+            img: "Accommodations/acc6.jpg",
+            text: "Located right next to the water park and cultural museum, designed perfectly for large families.",
+            am: ["Kids Pool", "Play Area", "Restaurant"],
+          },
+          {
+            name: "Ja-Ela Luxury Transit Hotel",
+            loc: "Ja-Ela Center",
+            rating: "★★★★★",
+            tag: "Transit Luxury",
+            img: "Accommodations/acc2.jpg",
+            text: "High-end luxury stay close to the highway entrance, offering premium amenities and quick airport routes.",
+            am: ["Rooftop Pool", "Spa", "Airport Shuttle"],
+          },
+          {
+            name: "The Aviary Eco Stay",
+            loc: "Nature Park Lane",
+            rating: "★★★",
+            tag: "Bird Lovers Den",
+            img: "Accommodations/acc3.jpg",
+            text: "A charming boutique property themed around the regional birds, featuring a lovely peaceful garden terrace.",
+            am: ["Terrace Cafe", "Wi-Fi", "AC"],
+          },
+        ],
+        s4: [
+          {
+            name: "Wetwater Resort Premium Wing",
+            loc: "Yakkala, Gampaha",
+            rating: "★★★★",
+            tag: "In-Resort Stay",
+            img: "Accommodations/acc9.jpg",
+            text: "Stay directly inside the scenic lakeside resort itself! Enjoy early morning boat rowing tracks.",
+            am: ["Lake View", "Pool", "In-house Boat rides"],
+          },
+          {
+            name: "Yakkala Lakefront Chalets",
+            loc: "Lakeside Road, Yakkala",
+            rating: "★★★",
+            tag: "Lakeside Chalet",
+            img: "Accommodations/acc18.jpg",
+            text: "Cozy waterfront chalets offering exceptional sunset dining options right by the water margins.",
+            am: ["Waterfront", "BBQ", "AC Rooms"],
+          },
+          {
+            name: "Siyana Comfort Inn",
+            loc: "Yakkala Junction Area",
+            rating: "★★★",
+            tag: "Comfort Lodging",
+            img: "Accommodations/acc19.jpg",
+            text: "Modern and neat budget city rooms giving you an affordable stay option close to Wetwater theme park.",
+            am: ["Free Wi-Fi", "AC", "Breakfast"],
+          },
+        ],
+        s5: [
+          {
+            name: "Wasala Paddyfields Eco Lodge",
+            loc: "Radawana, Gampaha",
+            rating: "★★★★",
+            tag: "Paddy field Front",
+            img: "Accommodations/acc17.jpg",
+            text: "A laid-back luxury property sitting right next to beautiful golden paddy fields in rustic Radawana.",
+            am: ["Paddy View", "Pool", "Organic Food"],
+          },
+          {
+            name: "Radawana Village Green Villa",
+            loc: "Radawana Countryside",
+            rating: "★★★",
+            tag: "Village Stay",
+            img: "Accommodations/acc15.jpg",
+            text: "Authentic eco-setup offering organic home-cooked meals, village cycling trails, and green open bathrooms.",
+            am: ["Bikes Included", "Traditional Dine", "Garden"],
+          },
+          {
+            name: "The Countryside Eco Sanctuary",
+            loc: "Radawana Village Lane",
+            rating: "★★★★★",
+            tag: "Premium Eco Wellness",
+            img: "Accommodations/acc20.jpg",
+            text: "Ultra-luxury wellness retreat focused on traditional Ayurvedic healing facing wide, green open valleys.",
+            am: ["Ayurveda Spa", "Yoga Center", "Pool"],
+          },
+        ],
+
+        // Historical & Heritage Sites (p1 - p5)
+        p1: [
+          {
+            name: "Maligatenna Summit Lodge",
+            loc: "Maligatenna Rock Margins",
+            rating: "★★★★",
+            tag: "Rock Summit View",
+            img: "Accommodations/acc22.jpg",
+            text: "Enjoy panoramic 360-views close to the historic summit temple where King Walagamba once hid.",
+            am: ["360 View", "Hiking Path", "AC"],
+          },
+          {
+            name: "The Cave Temple Eco Inn",
+            loc: "Temple Road, Gampaha",
+            rating: "★★★",
+            tag: "Heritage Stay",
+            img: "Accommodations/acc21.jpg",
+            text: "Quiet rooms set inside rock gardens, ideal for meditation and peaceful travelers visiting ancient shrines.",
+            am: ["Meditation Garden", "Breakfast", "Fan"],
+          },
+          {
+            name: "Walagamba Heritage Resort",
+            loc: "Historical Zone Valley",
+            rating: "★★★★★",
+            tag: "Ancient Luxury",
+            img: "Accommodations/acc2.jpg",
+            text: "Stunning resort incorporating historic stone architecture, giant pillar design, and a luxury pool.",
+            am: ["Luxury Pool", "Fine Dine", "Spa"],
+          },
+        ],
+        p2: [
+          {
+            name: "Pilikuttuwa Rock Cave Lodge",
+            loc: "Pilikuttuwa Ancient Zone",
+            rating: "★★★★",
+            tag: "Cave Landscape",
+            img: "Accommodations/acc15.jpg",
+            text: "Located close to the 90 natural rock caves. Features a beautiful antique wooden bridge themed design.",
+            am: ["Ancient Trails", "Wi-Fi", "Hot Water"],
+          },
+          {
+            name: "The Fresco Heritage Villa",
+            loc: "Pilikuttuwa Village",
+            rating: "★★★",
+            tag: "Traditional Villa",
+            img: "Accommodations/acc17.jpg",
+            text: "Celebrate old Kandyan architecture with open-air central courtyards and authentic Sri Lankan foods.",
+            am: ["Courtyard", "Traditional Food", "Garden"],
+          },
+          {
+            name: "Siyana Rural Eco Retreat",
+            loc: "Pilikuttuwa Valley Margins",
+            rating: "★★★",
+            tag: "Rural Retreat",
+            img: "Accommodations/acc3.jpg",
+            text: "Relaxing boutique village villa nestled under spice gardens growing rich pepper, cloves, and vanilla.",
+            am: ["Spice Garden Walk", "Pool", "AC"],
+          },
+        ],
+        p3: [
+          {
+            name: "Varana Tiers Boutique Hotel",
+            loc: "Varana Rock Temple Lane",
+            rating: "★★★★",
+            tag: "Multi-Tiered View",
+            img: "Accommodations/acc1.jpg",
+            text: "Elegant property facing the giant historic multi-tiered rock cliffs of Varana temple.",
+            am: ["Cliff View", "Pool", "AC Rooms"],
+          },
+          {
+            name: "The Reclining Buddha Inn",
+            loc: "Varana Area",
+            rating: "★★★",
+            tag: "Pilgrim Comfort",
+            img: "Accommodations/acc6.jpg",
+            text: "Neat, peaceful, and highly calm stay designed primarily for cultural heritage explorers and families.",
+            am: ["Free Parking", "Breakfast", "Wi-Fi"],
+          },
+          {
+            name: "Varana Valley View Cabin",
+            loc: "Rock Valley Side",
+            rating: "★★★",
+            tag: "Valley View",
+            img: "Accommodations/acc21.jpg",
+            text: "Minimalist eco cabins looking out over beautiful green coconut fields surrounding the ancient caves.",
+            am: ["Valley View", "BBQ Deck", "Fan"],
+          },
+        ],
+        p4: [
+          {
+            name: "Asgiriya Cave Side Villa",
+            loc: "Asgiriya Raja Maha Viharaya Road",
+            rating: "★★★",
+            tag: "Temple Side",
+            img: "Accommodations/acc17.jpg",
+            text: "Cozy rooms offering immediate walking access to King Walagamba's reclining Buddha cave sanctuary.",
+            am: ["Walking Distance", "Garden", "AC"],
+          },
+          {
+            name: "The Historical Ruins Lodge",
+            loc: "Asgiriya Valley",
+            rating: "★★★★",
+            tag: "Heritage Stay",
+            img: "Accommodations/acc2.jpg",
+            text: "Beautifully styled lodge mimicking ancient structural ruins, combined with superior modern comforts.",
+            am: ["Pool", "Wi-Fi", "Premium Dine"],
+          },
+          {
+            name: "Siyana Heritage Village Camp",
+            loc: "Asgiriya Foothills",
+            rating: "★★★",
+            tag: "Glamping Tents",
+            img: "Accommodations/acc3.jpg",
+            text: "High-end luxury glamping tents set in a wild eco forest near the historic structures. Adventure meets comfort.",
+            am: ["Luxury Tents", "BBQ bonfire", "Parking"],
+          },
+        ],
+        p5: [
+          {
+            name: "Attanagalla Royal Heritage Hotel",
+            loc: "Temple Sacred City Roads",
+            rating: "★★★★",
+            tag: "Sacred City Side",
+            img: "Accommodations/acc15.jpg",
+            text: "Stay close to one of Sri Lanka's most sacred historic sites. Highly peaceful and strict vegetarian dine options.",
+            am: ["Veg Dining", "AC Rooms", "Free Parking"],
+          },
+          {
+            name: "Sri Sangabo Meditation Lodge",
+            loc: "Attanagalla Outskirts",
+            rating: "★★★",
+            tag: "Meditation Haven",
+            img: "Accommodations/acc20.jpg",
+            text: "A strict quiet-zone property set among herbal fields, perfect for deep relaxation and mind healing.",
+            am: ["Herbal Garden", "Quiet Zone", "Breakfast"],
+          },
+        ],
+      };
+
+      // Function to dynamically build hotel card HTML
+      function generateHotelHTML(hotel) {
+        let amenitiesHTML = "";
+        hotel.am.forEach((item) => {
+          amenitiesHTML += `<span>${item}</span>`;
+        });
+
+        return `
+          <div class="hotel-custom-card">
+            <div class="hotel-img-container">
+              <img src="${hotel.img}" alt="${hotel.name}" />
+              <span class="hotel-tag">${hotel.tag}</span>
+            </div>
+            <div class="hotel-details">
+              <div class="hotel-rating">${hotel.rating}</div>
+              <h3>${hotel.name}</h3>
+              <p class="hotel-loc">${hotel.loc}</p>
+              <p class="hotel-text">${hotel.text}</p>
+              <div class="hotel-amenities">
+                ${amenitiesHTML}
+              </div>
+              <a href="http://maps.google.com" target="_blank" class="hotel-link-btn">View on Map</a>
+            </div>
+          </div>
+        `;
+      }
+
+      // Main filtration logic
+      function applyFilter(placeId) {
+        const container = document.getElementById("hotels-display-container");
+        const selector = document.getElementById("place-selector");
+        const subtitle = document.getElementById("page-subtitle");
+
+        // Update select dropdown value to match
+        selector.value = placeId;
+
+        if (placeId && hotelDatabase[placeId]) {
+          // Get the 3 custom hotels for this specific place ID
+          const hotelsList = hotelDatabase[placeId];
+          let combinedHTML = "";
+
+          hotelsList.forEach((hotel) => {
+            combinedHTML += generateHotelHTML(hotel);
+          });
+
+          container.innerHTML = combinedHTML;
+          subtitle.innerText =
+            "Showing 3 custom accommodations handpicked closest to your destination!";
+        } else {
+          // Fallback if no specific place is selected (Direct visit to page)
+          container.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+              <h3 style="color: #2c3e50; font-size: 22px; margin-bottom: 10px;">No Destination Selected Yet</h3>
+              <p style="color: #7f8c8d; margin-bottom: 20px;">Please pick a specific destination using the selector dropdown above or from the "Places to Visit" page to view the 3 matching nearby hotels.</p>
+            </div>
+          `;
+          subtitle.innerText =
+            "Please select a specific place to view matching accommodations.";
+        }
+      }
+
+      // Triggered when user manually changes dropdown option
+      function changePlaceFilter(val) {
+        window.location.hash = val;
+        applyFilter(val);
+      }
+
+      // Check URL Hash on Load
+      window.addEventListener("DOMContentLoaded", () => {
+        const hash = window.location.hash.replace("#", "");
+        applyFilter(hash);
+      });
+
+      // Listen for hash changes live
+      window.addEventListener("hashchange", () => {
+        const hash = window.location.hash.replace("#", "");
+        applyFilter(hash);
+      });
+    </script>
+  </body>
+</html>
